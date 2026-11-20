@@ -1,11 +1,11 @@
 {
-  "timestamp": "2026-11-20T08:29:59.126970",
+  "timestamp": "2026-11-20T09:54:53.813593",
   "dataset": {
-    "total_segments": 3622,
+    "total_segments": 3559,
     "total_activities": 89,
-    "avg_segments_per_race": 40.7,
-    "avg_segment_duration_sec": 214.1,
-    "avg_race_duration_sec": 8714.2
+    "avg_segments_per_race": 40.0,
+    "avg_segment_duration_sec": 217.8,
+    "avg_race_duration_sec": 8710.3
   },
   "models": {
     "ridge": {
@@ -14,60 +14,60 @@
       },
       "cv_metrics_race": {
         "note": "Cross validation metrics(race level) The model is trained on older activities and validated on the recent activities(TimeSeriesSplit)MAE/RMSE measured in seconds, MAPE in percentage, R2 is between 0 and 1",
-        "mae": 903.6358513449592,
-        "rmse": 1219.314010429231,
-        "mape": 11.821214845765137,
-        "r2": 0.9146566983398673
+        "mae": 895.5236362512045,
+        "rmse": 1213.280636152516,
+        "mape": 11.727017370573291,
+        "r2": 0.9170561715958548
       },
       "train_metrics_race": {
         "note": "Metrics on the final training set(race-level): segment prediction are added upto obtain the race prediction. Low error on training set/ High error on test setcan be a sign of overfitting!",
-        "mae": 618.0348514637421,
-        "rmse": 847.9200280526394,
-        "mape": 9.094691446618663,
-        "r2": 0.9680989872442729
+        "mae": 609.7648819224186,
+        "rmse": 844.169029087385,
+        "mape": 9.065155684656911,
+        "r2": 0.9681166567487625
       },
       "test_metrics_race": {
         "note": "Metrics on the final training set (race-level, unseen running activities): segment predictions are added up for each activity and compared with the actual race time of the activity This is the main evaluation metric",
-        "mae": 1239.8292140673896,
-        "rmse": 1723.9396305274884,
-        "mape": 11.435646043879439,
-        "r2": 0.9542546540966821
+        "mae": 1244.7694217956762,
+        "rmse": 1720.4718722517541,
+        "mape": 11.496511553435486,
+        "r2": 0.9544707021002956
       },
       "shap_importance": {
         "note": "The importance of each feature calculated with SHAP (SHapley Additive exPlanations) Each value represents the average of the absolute SHAP values \u200b\u200bover the entire dataset(in seconds)Interpretation: a feature that has a shap value of 60 means that on average, that feature change the segment time prediction by \u00b160 secunde. The features are sorted descending based on the impact.",
         "feature_descriptions": {
           "segment_energy_cost": "Minetti energy cost (J/kg): 155.4*g^5 - 30.4*g^4 - 43.3*g^3 + 46.3*g^2 + 19.5*g + 3.6, multiplied by distance \u2014 validated biomechanical formula for running on slopes",
           "elevation_loss_m": "Net elevation loss in segment (m)",
-          "downhill_cost": "Downhill cost: distance * (1 + 6 * |gradient|) \u2014 0 for non-downhill segments",
+          "elevation_gain_m": "Net elevation gain in segment (m)",
+          "segment_distance_m": "Segment length (m)",
           "is_race": "1 if parent activity is a race, 0 otherwise \u2014 captures intentional maximum effort",
-          "avg_elevation": "Mean elevation of segment (m above sea level)",
           "max_downhill_gradient": "Max downhill gradient in segment (0 for non-downhill segments)",
           "avg_gradient": "Mean absolute gradient of segment (0.1 = 10%) \u2014 unsigned",
-          "is_easy": "1 if parent activity is a recovery run, 0 otherwise \u2014 captures intentional low effort",
-          "std_gradient": "Standard deviation of gradient in segment \u2014 measures terrain irregularity",
-          "cumulative_elevation": "Cumulative elevation gain from activity start to end of this segment (m) \u2014 proxy for accumulated fatigue",
-          "elevation_gain_m": "Net elevation gain in segment (m)",
-          "uphill_cost": "Uphill cost: distance * (1 + 6 * gradient) \u2014 0 for non-uphill segments",
+          "avg_elevation": "Mean elevation of segment (m above sea level)",
+          "downhill_cost": "Downhill cost: distance * (1 + 6 * |gradient|) \u2014 0 for non-downhill segments",
           "max_uphill_gradient": "Max uphill gradient in segment (0 for non-uphill segments)",
-          "segment_distance_m": "Segment length (m)",
-          "cumulative_distance": "Cumulative distance from activity start to end of this segment (m) \u2014 proxy for accumulated fatigue"
+          "is_easy": "1 if parent activity is a recovery run, 0 otherwise \u2014 captures intentional low effort",
+          "cumulative_elevation": "Cumulative elevation gain from activity start to end of this segment (m) \u2014 proxy for accumulated fatigue",
+          "std_gradient": "Standard deviation of gradient in segment \u2014 measures terrain irregularity",
+          "cumulative_distance": "Cumulative distance from activity start to end of this segment (m) \u2014 proxy for accumulated fatigue",
+          "uphill_cost": "Uphill cost: distance * (1 + 6 * gradient) \u2014 0 for non-uphill segments"
         },
         "values": {
-          "segment_energy_cost": 146.3077790647962,
-          "elevation_loss_m": 62.89531569920122,
-          "downhill_cost": 25.931412508167927,
-          "is_race": 25.22991447196778,
-          "avg_elevation": 20.71207319264579,
-          "max_downhill_gradient": 13.286700219291644,
-          "avg_gradient": 13.005703472034966,
-          "is_easy": 12.520570127945673,
-          "std_gradient": 7.554687942398602,
-          "cumulative_elevation": 6.690601071695006,
-          "elevation_gain_m": 1.1608962010458759,
-          "uphill_cost": 0.6309974943251856,
-          "max_uphill_gradient": 0.4581998535921751,
-          "segment_distance_m": 0.3548956202123276,
-          "cumulative_distance": 0.14949854038499755
+          "segment_energy_cost": 198.61167138481937,
+          "elevation_loss_m": 77.16376252237157,
+          "elevation_gain_m": 36.472577476845736,
+          "segment_distance_m": 31.52584044641052,
+          "is_race": 25.41037984416793,
+          "max_downhill_gradient": 24.19304464413082,
+          "avg_gradient": 23.02783920790689,
+          "avg_elevation": 20.78120335102718,
+          "downhill_cost": 20.55025402291948,
+          "max_uphill_gradient": 17.255912156922843,
+          "is_easy": 14.61511671996875,
+          "cumulative_elevation": 6.07117157628326,
+          "std_gradient": 5.25601114620362,
+          "cumulative_distance": 0.8908261166787007,
+          "uphill_cost": 0.5573438360514235
         }
       }
     },
@@ -75,29 +75,29 @@
       "best_params": {
         "learning_rate": 0.03,
         "max_depth": 4,
-        "min_child_weight": 3,
+        "min_child_weight": 5,
         "n_estimators": 200
       },
       "cv_metrics_race": {
         "note": "Cross validation metrics(race level) The model is trained on older activities and validated on the recent activities(TimeSeriesSplit)MAE/RMSE measured in seconds, MAPE in percentage, R2 is between 0 and 1",
-        "mae": 1002.7643128255207,
-        "rmse": 1496.4007948425474,
-        "mape": 11.635852213567835,
-        "r2": 0.8808875280119232
+        "mae": 937.178373860677,
+        "rmse": 1398.5091269157342,
+        "mape": 11.087675562694063,
+        "r2": 0.8904013638369017
       },
       "train_metrics_race": {
         "note": "Metrics on the final training set(race-level): segment prediction are added upto obtain the race prediction. Low error on training set/ High error on test setcan be a sign of overfitting!",
-        "mae": 440.2136558702257,
-        "rmse": 607.1498954537584,
-        "mape": 6.225377269561158,
-        "r2": 0.9836436448154167
+        "mae": 440.3073676215278,
+        "rmse": 606.727797569689,
+        "mape": 6.25219365814499,
+        "r2": 0.9835300298889139
       },
       "test_metrics_race": {
         "note": "Metrics on the final training set (race-level, unseen running activities): segment predictions are added up for each activity and compared with the actual race time of the activity This is the main evaluation metric",
-        "mae": 1398.858185891544,
-        "rmse": 2071.050618105991,
-        "mape": 10.410305557361212,
-        "r2": 0.9339786750205069
+        "mae": 1383.311305147059,
+        "rmse": 2041.2686154842304,
+        "mape": 10.352849800044341,
+        "r2": 0.9359091374799832
       },
       "shap_importance": {
         "note": "The importance of each feature calculated with SHAP (SHapley Additive exPlanations) Each value represents the average of the absolute SHAP values \u200b\u200bover the entire dataset(in seconds)Interpretation: a feature that has a shap value of 60 means that on average, that feature change the segment time prediction by \u00b160 secunde. The features are sorted descending based on the impact.",
@@ -109,8 +109,8 @@
           "is_race": "1 if parent activity is a race, 0 otherwise \u2014 captures intentional maximum effort",
           "is_easy": "1 if parent activity is a recovery run, 0 otherwise \u2014 captures intentional low effort",
           "avg_elevation": "Mean elevation of segment (m above sea level)",
-          "elevation_loss_m": "Net elevation loss in segment (m)",
           "downhill_cost": "Downhill cost: distance * (1 + 6 * |gradient|) \u2014 0 for non-downhill segments",
+          "elevation_loss_m": "Net elevation loss in segment (m)",
           "std_gradient": "Standard deviation of gradient in segment \u2014 measures terrain irregularity",
           "avg_gradient": "Mean absolute gradient of segment (0.1 = 10%) \u2014 unsigned",
           "max_downhill_gradient": "Max downhill gradient in segment (0 for non-downhill segments)",
@@ -119,21 +119,21 @@
           "cumulative_distance": "Cumulative distance from activity start to end of this segment (m) \u2014 proxy for accumulated fatigue"
         },
         "values": {
-          "segment_energy_cost": 67.79096984863281,
-          "segment_distance_m": 36.1046257019043,
-          "uphill_cost": 23.200956344604492,
-          "elevation_gain_m": 23.018569946289062,
-          "is_race": 15.24071979522705,
-          "is_easy": 12.432967185974121,
-          "avg_elevation": 11.125693321228027,
-          "elevation_loss_m": 10.027535438537598,
-          "downhill_cost": 9.16849136352539,
-          "std_gradient": 5.600716590881348,
-          "avg_gradient": 4.756635665893555,
-          "max_downhill_gradient": 4.330264091491699,
-          "cumulative_elevation": 4.298823833465576,
-          "max_uphill_gradient": 1.964316725730896,
-          "cumulative_distance": 1.7130368947982788
+          "segment_energy_cost": 63.5400276184082,
+          "segment_distance_m": 35.70588684082031,
+          "uphill_cost": 33.7913703918457,
+          "elevation_gain_m": 20.68714141845703,
+          "is_race": 15.435811996459961,
+          "is_easy": 12.347077369689941,
+          "avg_elevation": 11.444378852844238,
+          "downhill_cost": 9.772525787353516,
+          "elevation_loss_m": 9.221644401550293,
+          "std_gradient": 4.953699111938477,
+          "avg_gradient": 4.710859775543213,
+          "max_downhill_gradient": 4.648265361785889,
+          "cumulative_elevation": 3.977684259414673,
+          "max_uphill_gradient": 2.2886128425598145,
+          "cumulative_distance": 1.9122029542922974
         }
       }
     }
