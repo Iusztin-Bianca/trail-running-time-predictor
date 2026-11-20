@@ -42,6 +42,9 @@ class SegmentFeatureExtractor:
     # Window size for gradient calculation
     GRADIENT_WINDOW_M = 30.0
 
+    # Minetti formula is valid for gradients in [-0.45, +0.45]
+    MAX_ABS_GRADIENT = 0.45      
+
     # Minimum segment length / time to avoid noise
     MIN_SEGMENT_DISTANCE_M = 50.0   # At least 50m per segment
     MIN_SEGMENT_TIME_SEC = 30.0     # At least 30s per segment
@@ -116,35 +119,32 @@ class SegmentFeatureExtractor:
         return pd.DataFrame(data)
 
     def _compute_gradients(self, df: pd.DataFrame) -> np.ndarray:
-        """Compute gradient over 30m windows (each point uses the window [dist_i, dist_i + 30m]).
+        """Compute the gradient of each point over a 30 m look-ahead window.
 
-        Args:
-            df: DataFrame with all the points(distance_m, altitude_m)
-
-        Returns:
-            Array of gradients for each point
+        The altitude at (distance_i + 30 m) is obtained by linear interpolation, so the
+        window is always ~30 m long regardless of GPS sampling density. Points whose
+        remaining window is shorter than GRADIENT_WINDOW_M / 3 (end of the route, or
+        stationary / duplicated GPS points) reuse the previous valid gradient.
+        The result is clipped to +-MAX_ABS_GRADIENT (Minetti's validity range).
         """
         distances = df['distance_m'].values
         altitudes = df['altitude_m'].values
         n = len(distances)
 
-        # For each point i, find the last index j where distances[j] <= distances[i] + 30m
-        right_indices = np.searchsorted(distances, distances + self.GRADIENT_WINDOW_M, side='right') - 1
-        right_indices = np.minimum(right_indices, n - 1)
+        window_end = np.minimum(distances + self.GRADIENT_WINDOW_M, distances[-1])
+        altitude_end = np.interp(window_end, distances, altitudes)
+        span = window_end - distances
 
-        has_window = right_indices > np.arange(n)
-        dist_changes = distances[right_indices] - distances
-        elev_changes = altitudes[right_indices] - altitudes
+        has_window = span >= self.GRADIENT_WINDOW_M / 3
+        safe_span = np.where(has_window, span, 1.0)
+        gradients = np.where(has_window, (altitude_end - altitudes) / safe_span, 0.0)
 
-        safe_dist = np.where(dist_changes > 0, dist_changes, 1.0)
-        gradients = np.where(has_window & (dist_changes > 0), elev_changes / safe_dist, 0.0)
-
-        # Forward-fill for points with no 30m window ahead ( only near end of track)
+        # Forward-fill points without a usable window (end of track, stationary points)
         for i in range(1, n):
             if not has_window[i]:
                 gradients[i] = gradients[i - 1]
 
-        return gradients
+        return np.clip(gradients, -self.MAX_ABS_GRADIENT, self.MAX_ABS_GRADIENT)
 
     def _create_segments(self, df: pd.DataFrame, gradients: np.ndarray) -> List[Tuple[int, int, str]]:
         """Create segments based on terrain type changes.

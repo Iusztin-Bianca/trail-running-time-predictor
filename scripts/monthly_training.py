@@ -31,7 +31,7 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-LOCAL_MODEL_PATH = Path(__file__).parent / "backend" / "models" / "model_latest.joblib"
+LOCAL_MODEL_PATH = Path(__file__).parent.parent / "backend" / "models" / "model_latest.joblib"
 PRODUCTION_MODEL_NAME = "ridge"
 
 
