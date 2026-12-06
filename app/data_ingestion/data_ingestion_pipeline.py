@@ -15,7 +15,7 @@ logger = logging.getLogger(__name__)
 
 class DataIngestionPipeline:
     """
-    Fetches Strava activities and extracts ML features.
+    Pipeline for fetching Strava activities and extracting features for ML training.
 
     This pipeline handles the complete flow from Strava API to parquet dataset:
     - Fetch all Run and TrailRun activities with elevation_gain >= 150m and distance >= 5km
